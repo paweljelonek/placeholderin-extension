@@ -34,7 +34,6 @@ desktop.ini
 *.tsbuildinfo
 
 # AI agents
-.claude/
 .cursor/
 .aider*
 .codeium/
