@@ -13,7 +13,7 @@ const outDir = join('dist', target);
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(join(outDir, 'dist', 'popup'), { recursive: true });
 
-for (const asset of ['popup.html', 'options.html', 'icons']) {
+for (const asset of ['popup.html', 'options.html', 'icons', '_locales']) {
   cpSync(asset, join(outDir, asset), { recursive: true });
 }
 
