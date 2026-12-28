@@ -16,6 +16,14 @@ It is aimed primarily at **manual testers** who need to quickly fill out forms d
 > [!WARNING]
 > **Unstable - work in progress.** This project is in early development. Things are incomplete, APIs may change, and some features are still missing. There is no set release date - this project is developed in free time, for fun, with no deadlines and no pressure.
 
+## Installation
+
+Download the package for your browser from the [Releases](https://github.com/paweljelonek/placeholderin-extension/releases) page. Chrome 120 or Firefox 120, or newer, is required.
+
+**Chrome:** unzip `placeholderin-chrome-*.zip`, open `chrome://extensions`, enable *Developer mode*, click *Load unpacked* and select the unzipped folder. Keep the folder, because Chrome loads the extension from it.
+
+**Firefox:** open `about:debugging`, click *This Firefox* → *Load Temporary Add-on* and select `placeholderin-firefox-*.zip`. The package is not signed by Mozilla, so Firefox removes the extension when it restarts.
+
 ## Features
 
 ### Fill the whole form at once
@@ -134,6 +142,14 @@ npm run package:firefox
 ```
 
 Both commands run a full build first, then copy all extension assets and the right manifest into the target directory. Load that directory in the browser to test the packaged version.
+
+### Releasing
+
+1. Set the new version in `package.json`, both manifests and `popup.html`.
+2. Describe the release in `.github/release-notes/<tag>.md`.
+3. Push a tag, e.g. `v0.2.0`. The *Release* workflow runs the tests, builds both packages and publishes them. A tag with a suffix, e.g. `v0.2.0-preview`, becomes a pre-release.
+
+Running the workflow manually only builds the packages, without publishing them.
 
 ### Loading locally
 
