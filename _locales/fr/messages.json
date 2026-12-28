@@ -16,6 +16,9 @@
   "ruleEuNip":                { "message": "Numéro de TVA européen" },
   "rulePhone":                 { "message": "Téléphone" },
 
+  "euNipSearch":              { "message": "Rechercher un pays…" },
+  "euNipNoResults":           { "message": "Aucun pays correspondant" },
+
   "settingsTitle":             { "message": "Paramètres" },
   "settingsGeneral":           { "message": "Général" },
   "settingsUiLanguage":        { "message": "Langue de l'interface" },

@@ -16,6 +16,9 @@
   "ruleEuNip":                { "message": "Europäische USt-IdNr." },
   "rulePhone":                 { "message": "Telefon" },
 
+  "euNipSearch":              { "message": "Land suchen…" },
+  "euNipNoResults":           { "message": "Keine passenden Länder" },
+
   "settingsTitle":             { "message": "Einstellungen" },
   "settingsGeneral":           { "message": "Allgemein" },
   "settingsUiLanguage":        { "message": "Oberflächensprache" },

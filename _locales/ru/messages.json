@@ -16,6 +16,9 @@
   "ruleEuNip":                { "message": "Европейский номер НДС" },
   "rulePhone":                 { "message": "Телефон" },
 
+  "euNipSearch":              { "message": "Поиск страны…" },
+  "euNipNoResults":           { "message": "Страны не найдены" },
+
   "settingsTitle":             { "message": "Настройки" },
   "settingsGeneral":           { "message": "Общие" },
   "settingsUiLanguage":        { "message": "Язык интерфейса" },

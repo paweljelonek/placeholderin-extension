@@ -16,6 +16,9 @@
   "ruleEuNip":                { "message": "NIP europejski" },
   "rulePhone":                 { "message": "Telefon" },
 
+  "euNipSearch":              { "message": "Szukaj kraju…" },
+  "euNipNoResults":           { "message": "Brak pasujących krajów" },
+
   "settingsTitle":             { "message": "Ustawienia" },
   "settingsGeneral":           { "message": "Ogólne" },
   "settingsUiLanguage":        { "message": "Język interfejsu" },

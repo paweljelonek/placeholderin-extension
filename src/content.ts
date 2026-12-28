@@ -1,9 +1,12 @@
 import { fillAll } from './filler';
-import { rules } from './filler/rules';
+import { rules, Rule } from './filler/rules';
+import { euNip } from './filler/rules/euNip';
+import { EuNipCountry } from './filler/generators/euNip';
 import { loadSettings, Settings, matchesShortcut } from './settings';
 import { showOverlay, getOpenOverlay } from './content/overlay';
 import { primaryEuNipCountry } from './settings/euNipCountries';
 import { t, ruleKey } from './i18n';
+import { countryOptions } from './i18n/countries';
 
 let hoveredInput: HTMLInputElement | null = null;
 let closeOverlay: (() => void) | null = null;
@@ -40,19 +43,32 @@ document.addEventListener('keydown', async e => {
 
   const input = hoveredInput;
   const lang  = settings.uiLanguage;
+  const visible = new Set(settings.quickFillItems);
   const items = rules
-    .filter(r => settings.quickFillItems.includes(r.type))
+    .filter(r => visible.has(r.type) && r.type !== euNip.type)
     .map(r => ({ type: r.type, label: t(ruleKey(r.type), lang), icon: r.icon }));
+
+  const fill = (rule: Rule, country = primaryEuNipCountry(settings.euNipCountries)): void => {
+    input.value = rule.generate(settings.locale, country);
+    input.dispatchEvent(new Event('input',  { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    dismissOverlay();
+  };
+
+  const countryPicker = visible.has(euNip.type)
+    ? {
+        title: t(ruleKey(euNip.type), lang),
+        favourites: settings.euNipCountries,
+        countries: countryOptions(lang),
+        texts: { search: t('euNipSearch', lang), noResults: t('euNipNoResults', lang) },
+        onSelect: (country: EuNipCountry) => fill(euNip, country),
+      }
+    : undefined;
 
   closeOverlay = showOverlay(input, items, type => {
     const rule = rules.find(r => r.type === type);
-    if (rule) {
-      input.value = rule.generate(settings.locale, primaryEuNipCountry(settings.euNipCountries));
-      input.dispatchEvent(new Event('input',  { bubbles: true }));
-      input.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-    dismissOverlay();
-  });
+    if (rule) fill(rule);
+  }, countryPicker);
 });
 
 document.addEventListener('click', e => {

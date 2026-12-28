@@ -16,6 +16,9 @@
   "ruleEuNip":                { "message": "European VAT number" },
   "rulePhone":                 { "message": "Phone" },
 
+  "euNipSearch":              { "message": "Search country…" },
+  "euNipNoResults":           { "message": "No matching countries" },
+
   "settingsTitle":             { "message": "Settings" },
   "settingsGeneral":           { "message": "General" },
   "settingsUiLanguage":        { "message": "Interface language" },

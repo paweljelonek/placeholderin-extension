@@ -14,7 +14,7 @@ export function loadSettings(): Promise<Settings> {
     uiLanguage:    Locale.EN,
     fillOnlyEmpty: true,
     shortcut:      { key: 'f', altKey: true, ctrlKey: false, shiftKey: true },
-    quickFillItems: ['firstName', 'lastName', 'city', 'street', 'postalCode', 'pesel'],
+    quickFillItems: ['firstName', 'lastName', 'city', 'street', 'postalCode', 'pesel', 'euNip'],
     euNipCountries: [...DEFAULT_EU_NIP_COUNTRIES],
   };
   return new Promise(resolve =>

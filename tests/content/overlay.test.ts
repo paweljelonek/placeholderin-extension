@@ -12,6 +12,10 @@ function makeAnchor(): HTMLInputElement {
   return el;
 }
 
+function overlayButtons(): NodeListOf<HTMLButtonElement> {
+  return getOpenOverlay()!.shadowRoot!.querySelectorAll('button');
+}
+
 beforeEach(() => {
   document.querySelectorAll('[data-placeholderin-overlay]').forEach(el => el.remove());
   document.body.innerHTML = '';
@@ -30,7 +34,7 @@ describe('showOverlay', () => {
     const anchor = makeAnchor();
     const close = showOverlay(anchor, ITEMS, () => {});
 
-    const buttons = document.querySelectorAll('[data-placeholderin-overlay] button');
+    const buttons = overlayButtons();
     expect(buttons).toHaveLength(ITEMS.length);
     close();
   });
@@ -39,7 +43,7 @@ describe('showOverlay', () => {
     const anchor = makeAnchor();
     const close = showOverlay(anchor, ITEMS, () => {});
 
-    const buttons = document.querySelectorAll('[data-placeholderin-overlay] button');
+    const buttons = overlayButtons();
     expect(buttons[0].textContent).toContain('Imię');
     expect(buttons[1].textContent).toContain('Nazwisko');
     close();
@@ -50,7 +54,7 @@ describe('showOverlay', () => {
     const selected: string[] = [];
     const close = showOverlay(anchor, ITEMS, type => selected.push(type));
 
-    (document.querySelector('[data-placeholderin-overlay] button') as HTMLButtonElement).click();
+    overlayButtons()[0].click();
 
     expect(selected).toEqual(['firstName']);
     close();
@@ -61,7 +65,7 @@ describe('showOverlay', () => {
     const selected: string[] = [];
     const close = showOverlay(anchor, ITEMS, type => selected.push(type));
 
-    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-placeholderin-overlay] button');
+    const buttons = overlayButtons();
     buttons[1].click();
 
     expect(selected).toEqual(['lastName']);
@@ -82,7 +86,7 @@ describe('showOverlay', () => {
     const close = showOverlay(anchor, [], () => {});
 
     expect(document.querySelector('[data-placeholderin-overlay]')).not.toBeNull();
-    expect(document.querySelectorAll('[data-placeholderin-overlay] button')).toHaveLength(0);
+    expect(overlayButtons()).toHaveLength(0);
     close();
   });
 });

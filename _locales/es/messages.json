@@ -16,6 +16,9 @@
   "ruleEuNip":                { "message": "NIF-IVA europeo" },
   "rulePhone":                 { "message": "Teléfono" },
 
+  "euNipSearch":              { "message": "Buscar país…" },
+  "euNipNoResults":           { "message": "No hay países coincidentes" },
+
   "settingsTitle":             { "message": "Ajustes" },
   "settingsGeneral":           { "message": "General" },
   "settingsUiLanguage":        { "message": "Idioma de la interfaz" },
