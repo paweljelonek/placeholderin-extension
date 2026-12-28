@@ -10,6 +10,19 @@ import { countryOptions } from './i18n/countries';
 let hoveredInput: HTMLInputElement | null = null;
 let closeOverlay: (() => void) | null = null;
 
+// Kept in memory because preventDefault() only works synchronously, so the
+// keydown handler cannot wait for the storage.
+let settings: Settings | null = null;
+
+async function refreshSettings(): Promise<void> {
+  settings = await loadSettings();
+}
+
+void refreshSettings();
+chrome.storage.onChanged.addListener((_changes, area) => {
+  if (area === 'sync') void refreshSettings();
+});
+
 function dismissOverlay(): void {
   closeOverlay?.();
   closeOverlay = null;
@@ -26,31 +39,28 @@ document.addEventListener('mouseout', e => {
   if (e.target === hoveredInput) hoveredInput = null;
 });
 
-document.addEventListener('keydown', async e => {
+document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     dismissOverlay();
     return;
   }
 
-  if (!hoveredInput) return;
-
-  const settings = await loadSettings();
-  if (!matchesShortcut(e, settings.shortcut)) return;
+  if (!hoveredInput || !settings || !matchesShortcut(e, settings.shortcut)) return;
 
   e.preventDefault();
   dismissOverlay();
 
   const input = hoveredInput;
-  const lang  = settings.uiLanguage;
-  const visible = new Set(settings.quickFillItems);
+  const { locale, uiLanguage: lang, quickFillItems, nipCountries } = settings;
+  const visible = new Set(quickFillItems);
   const items = rules
     .filter(r => visible.has(r.type) && r.type !== nip.type)
     .map(r => ({ type: r.type, label: t(ruleKey(r.type), lang), icon: r.icon }));
 
   const fill = (rule: Rule, nipCountry?: NipCountry): void => {
-    input.value = rule.generate(settings.locale, {
+    input.value = rule.generate(locale, {
       field: input,
-      favouriteNipCountries: settings.nipCountries,
+      favouriteNipCountries: nipCountries,
       nipCountry,
     });
     input.dispatchEvent(new Event('input',  { bubbles: true }));
@@ -61,7 +71,7 @@ document.addEventListener('keydown', async e => {
   const countryPicker = visible.has(nip.type)
     ? {
         title: t(ruleKey(nip.type), lang),
-        favourites: settings.nipCountries,
+        favourites: nipCountries,
         countries: countryOptions(lang),
         texts: { search: t('nipSearch', lang), noResults: t('nipNoResults', lang) },
         onSelect: (country: NipCountry) => fill(nip, country),

@@ -12,12 +12,17 @@ const settings: Settings = {
   nipCountries: ['PL', 'DE', 'GR'],
 };
 let stored: Settings;
+let onStorageChanged: (changes: object, area: string) => void;
 let field: HTMLInputElement;
 
 beforeAll(async () => {
+  stored = settings;
   vi.stubGlobal('chrome', {
     i18n: { getUILanguage: () => 'pl' },
-    storage: { sync: { get: (_defaults: object, callback: (s: Settings) => void) => callback(stored) } },
+    storage: {
+      sync: { get: (_defaults: object, callback: (s: Settings) => void) => callback(stored) },
+      onChanged: { addListener: (listener: typeof onStorageChanged) => { onStorageChanged = listener; } },
+    },
     runtime: { onMessage: { addListener: () => {} } },
   });
   await import('../../src/content');
@@ -32,10 +37,21 @@ beforeEach(() => {
   stored = { ...settings };
 });
 
-async function openMenu(): Promise<ShadowRoot> {
+async function applyStoredSettings(): Promise<void> {
+  onStorageChanged({}, 'sync');
+  await new Promise(resolve => setTimeout(resolve));
+}
+
+function pressOnField(init: KeyboardEventInit): KeyboardEvent {
+  const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init });
   field.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
-  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', altKey: true, shiftKey: true }));
-  await vi.waitFor(() => expect(getOpenOverlay()).not.toBeNull());
+  field.dispatchEvent(event);
+  return event;
+}
+
+async function openMenu(): Promise<ShadowRoot> {
+  await applyStoredSettings();
+  pressOnField({ key: 'f', altKey: true, shiftKey: true });
   return getOpenOverlay()!.shadowRoot!;
 }
 
@@ -58,6 +74,27 @@ function activeText(root: ShadowRoot): string | null | undefined {
   const id = combobox(root).getAttribute('aria-activedescendant');
   return id ? root.querySelector(`#${id}`)?.textContent : null;
 }
+
+describe('shortcut', () => {
+  it('synchronously blocks the default action, so no character is typed', async () => {
+    await applyStoredSettings();
+    expect(pressOnField({ key: 'f', altKey: true, shiftKey: true }).defaultPrevented).toBe(true);
+    expect(getOpenOverlay()).not.toBeNull();
+  });
+
+  it('leaves other keys alone', async () => {
+    await applyStoredSettings();
+    expect(pressOnField({ key: 'f' }).defaultPrevented).toBe(false);
+    expect(getOpenOverlay()).toBeNull();
+  });
+
+  it('picks up a changed shortcut without reloading the page', async () => {
+    stored = { ...settings, shortcut: { key: 'k', altKey: false, ctrlKey: true, shiftKey: false } };
+    await applyStoredSettings();
+    expect(pressOnField({ key: 'f', altKey: true, shiftKey: true }).defaultPrevented).toBe(false);
+    expect(pressOnField({ key: 'k', ctrlKey: true }).defaultPrevented).toBe(true);
+  });
+});
 
 describe('shortcut menu', () => {
   it('lists other data types first, then the favourite countries', async () => {
