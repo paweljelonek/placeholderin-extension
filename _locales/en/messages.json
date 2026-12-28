@@ -16,8 +16,8 @@
   "ruleEuNip":                { "message": "European VAT number" },
   "rulePhone":                 { "message": "Phone" },
 
-  "euNipSearch":              { "message": "Search country…" },
-  "euNipNoResults":           { "message": "No matching countries" },
+  "nipSearch":                { "message": "Search country…" },
+  "nipNoResults":             { "message": "No matching countries" },
 
   "settingsTitle":             { "message": "Settings" },
   "settingsGeneral":           { "message": "General" },
@@ -37,9 +37,9 @@
   "settingsQuickFillItems":    { "message": "Visible options in menu" },
   "settingsQuickFillItemsDesc":{ "message": "Which data categories to show in the shortcut menu" },
 
-  "settingsEuNipCountries":   { "message": "Favourite VAT number countries" },
-  "settingsEuNipCountriesDesc":{ "message": "Shown first in the shortcut menu; the first one is used by Fill form" },
-  "settingsEuNipCountryNone": { "message": "None" },
+  "settingsNipCountries":     { "message": "Favourite VAT number countries" },
+  "settingsNipCountriesDesc": { "message": "Shown first in the shortcut menu; the first one is used by Fill form" },
+  "settingsNipCountryNone":   { "message": "None" },
 
   "settingsSave":              { "message": "Save" },
   "settingsSaved":             { "message": "✓ Saved" },

@@ -8,7 +8,7 @@ const settings: Settings = {
   fillOnlyEmpty: true,
   shortcut: { key: 'f', altKey: true, ctrlKey: false, shiftKey: true },
   quickFillItems: [],
-  euNipCountries: ['DE', 'PL'],
+  nipCountries: ['DE', 'PL'],
 };
 
 const value = (name: string) => document.querySelector<HTMLInputElement>(`[name="${name}"]`)!.value;
@@ -25,7 +25,7 @@ describe('fillAll()', () => {
   });
 
   it('uses PL when there are no favourites', () => {
-    fillAll({ ...settings, euNipCountries: [] });
+    fillAll({ ...settings, nipCountries: [] });
     expect(value('vat_number')).toMatch(/^PL\d{10}$/);
   });
 

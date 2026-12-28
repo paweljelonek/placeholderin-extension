@@ -1,5 +1,5 @@
 import { Locale } from '../../settings';
-import { EuNipCountry } from '../generators/euNip';
+import { NipCountry } from '../generators/nip';
 import { firstName } from './firstName';
 import { lastName } from './lastName';
 import { city } from './city';
@@ -17,7 +17,7 @@ export interface Rule {
   type: string;
   icon: string;
   test: (field: HTMLInputElement) => boolean;
-  generate: (locale: Locale, euNipCountry: EuNipCountry) => string;
+  generate: (locale: Locale, nipCountry: NipCountry) => string;
 }
 
 export const rules: Rule[] = [

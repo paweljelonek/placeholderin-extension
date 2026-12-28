@@ -16,8 +16,8 @@
   "ruleEuNip":                { "message": "Европейский номер НДС" },
   "rulePhone":                 { "message": "Телефон" },
 
-  "euNipSearch":              { "message": "Поиск страны…" },
-  "euNipNoResults":           { "message": "Страны не найдены" },
+  "nipSearch":                { "message": "Поиск страны…" },
+  "nipNoResults":             { "message": "Страны не найдены" },
 
   "settingsTitle":             { "message": "Настройки" },
   "settingsGeneral":           { "message": "Общие" },
@@ -37,9 +37,9 @@
   "settingsQuickFillItems":    { "message": "Видимые опции в меню" },
   "settingsQuickFillItemsDesc":{ "message": "Какие категории данных показывать в меню быстрого заполнения" },
 
-  "settingsEuNipCountries":   { "message": "Избранные страны для номера НДС" },
-  "settingsEuNipCountriesDesc":{ "message": "Показываются первыми в меню; первая используется при заполнении формы" },
-  "settingsEuNipCountryNone": { "message": "Нет" },
+  "settingsNipCountries":     { "message": "Избранные страны для номера НДС" },
+  "settingsNipCountriesDesc": { "message": "Показываются первыми в меню; первая используется при заполнении формы" },
+  "settingsNipCountryNone":   { "message": "Нет" },
 
   "settingsSave":              { "message": "Сохранить" },
   "settingsSaved":             { "message": "✓ Сохранено" },

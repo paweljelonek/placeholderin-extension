@@ -1,4 +1,4 @@
-import { EuNipCountry } from '../filler/generators/euNip';
+import { NipCountry } from '../filler/generators/nip';
 import { CountryOption } from '../i18n/countries';
 import { CountrySearchTexts, createCountrySearch } from './countrySearch';
 
@@ -10,10 +10,10 @@ export interface OverlayItem {
 
 export interface CountryPicker {
   title: string;
-  favourites: readonly EuNipCountry[];
+  favourites: readonly NipCountry[];
   countries: readonly CountryOption[];
   texts: CountrySearchTexts;
-  onSelect: (country: EuNipCountry) => void;
+  onSelect: (country: NipCountry) => void;
 }
 
 const ATTR = 'data-placeholderin-overlay';

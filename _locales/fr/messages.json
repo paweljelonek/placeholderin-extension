@@ -16,8 +16,8 @@
   "ruleEuNip":                { "message": "Numéro de TVA européen" },
   "rulePhone":                 { "message": "Téléphone" },
 
-  "euNipSearch":              { "message": "Rechercher un pays…" },
-  "euNipNoResults":           { "message": "Aucun pays correspondant" },
+  "nipSearch":                { "message": "Rechercher un pays…" },
+  "nipNoResults":             { "message": "Aucun pays correspondant" },
 
   "settingsTitle":             { "message": "Paramètres" },
   "settingsGeneral":           { "message": "Général" },
@@ -37,9 +37,9 @@
   "settingsQuickFillItems":    { "message": "Options visibles dans le menu" },
   "settingsQuickFillItemsDesc":{ "message": "Quelles catégories de données afficher dans le menu rapide" },
 
-  "settingsEuNipCountries":   { "message": "Pays favoris pour le numéro de TVA" },
-  "settingsEuNipCountriesDesc":{ "message": "Affichés en premier dans le menu rapide ; le premier sert à remplir le formulaire" },
-  "settingsEuNipCountryNone": { "message": "Aucun" },
+  "settingsNipCountries":     { "message": "Pays favoris pour le numéro de TVA" },
+  "settingsNipCountriesDesc": { "message": "Affichés en premier dans le menu rapide ; le premier sert à remplir le formulaire" },
+  "settingsNipCountryNone":   { "message": "Aucun" },
 
   "settingsSave":              { "message": "Enregistrer" },
   "settingsSaved":             { "message": "✓ Enregistré" },

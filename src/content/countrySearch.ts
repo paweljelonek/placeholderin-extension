@@ -1,5 +1,5 @@
 import { CountryOption, searchCountries } from '../i18n/countries';
-import { EuNipCountry } from '../filler/generators/euNip';
+import { NipCountry } from '../filler/generators/nip';
 
 export interface CountrySearchTexts {
   search: string;
@@ -7,7 +7,7 @@ export interface CountrySearchTexts {
 }
 
 const LIST_ID = 'country-list';
-const optionId = (code: EuNipCountry) => `country-${code}`;
+const optionId = (code: NipCountry) => `country-${code}`;
 
 /**
  * Searchable country list following the ARIA combobox pattern: focus stays in the input
@@ -17,7 +17,7 @@ const optionId = (code: EuNipCountry) => `country-${code}`;
 export function createCountrySearch(
   countries: readonly CountryOption[],
   texts: CountrySearchTexts,
-  onSelect: (country: EuNipCountry) => void,
+  onSelect: (country: NipCountry) => void,
   onResize: () => void,
 ): { element: HTMLElement; input: HTMLInputElement } {
   let results: CountryOption[] = [];

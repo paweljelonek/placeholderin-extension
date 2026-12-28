@@ -16,8 +16,8 @@
   "ruleEuNip":                { "message": "Europäische USt-IdNr." },
   "rulePhone":                 { "message": "Telefon" },
 
-  "euNipSearch":              { "message": "Land suchen…" },
-  "euNipNoResults":           { "message": "Keine passenden Länder" },
+  "nipSearch":                { "message": "Land suchen…" },
+  "nipNoResults":             { "message": "Keine passenden Länder" },
 
   "settingsTitle":             { "message": "Einstellungen" },
   "settingsGeneral":           { "message": "Allgemein" },
@@ -37,9 +37,9 @@
   "settingsQuickFillItems":    { "message": "Sichtbare Optionen im Menü" },
   "settingsQuickFillItemsDesc":{ "message": "Welche Datenkategorien im Schnellmenü angezeigt werden" },
 
-  "settingsEuNipCountries":   { "message": "Bevorzugte Länder für USt-IdNr." },
-  "settingsEuNipCountriesDesc":{ "message": "Stehen im Schnellmenü oben; das erste wird beim Ausfüllen des Formulars verwendet" },
-  "settingsEuNipCountryNone": { "message": "Keines" },
+  "settingsNipCountries":     { "message": "Bevorzugte Länder für USt-IdNr." },
+  "settingsNipCountriesDesc": { "message": "Stehen im Schnellmenü oben; das erste wird beim Ausfüllen des Formulars verwendet" },
+  "settingsNipCountryNone":   { "message": "Keines" },
 
   "settingsSave":              { "message": "Speichern" },
   "settingsSaved":             { "message": "✓ Gespeichert" },

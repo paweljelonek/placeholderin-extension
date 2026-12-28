@@ -16,8 +16,8 @@
   "ruleEuNip":                { "message": "NIF-IVA europeo" },
   "rulePhone":                 { "message": "Teléfono" },
 
-  "euNipSearch":              { "message": "Buscar país…" },
-  "euNipNoResults":           { "message": "No hay países coincidentes" },
+  "nipSearch":                { "message": "Buscar país…" },
+  "nipNoResults":             { "message": "No hay países coincidentes" },
 
   "settingsTitle":             { "message": "Ajustes" },
   "settingsGeneral":           { "message": "General" },
@@ -37,9 +37,9 @@
   "settingsQuickFillItems":    { "message": "Opciones visibles en el menú" },
   "settingsQuickFillItemsDesc":{ "message": "Qué categorías de datos mostrar en el menú rápido" },
 
-  "settingsEuNipCountries":   { "message": "Países favoritos para el NIF-IVA" },
-  "settingsEuNipCountriesDesc":{ "message": "Aparecen primero en el menú rápido; el primero se usa al rellenar el formulario" },
-  "settingsEuNipCountryNone": { "message": "Ninguno" },
+  "settingsNipCountries":     { "message": "Países favoritos para el NIF-IVA" },
+  "settingsNipCountriesDesc": { "message": "Aparecen primero en el menú rápido; el primero se usa al rellenar el formulario" },
+  "settingsNipCountryNone":   { "message": "Ninguno" },
 
   "settingsSave":              { "message": "Guardar" },
   "settingsSaved":             { "message": "✓ Guardado" },

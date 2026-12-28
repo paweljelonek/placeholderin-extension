@@ -1,8 +1,8 @@
-import { EuNipCountry, isEuNipCountry } from '../filler/generators/euNip';
+import { NipCountry, isNipCountry } from '../filler/generators/nip';
 import { t } from '../i18n';
 import { countryOptions } from '../i18n/countries';
 import { Locale } from '../settings';
-import { MAX_EU_NIP_COUNTRIES, normalizeEuNipCountries } from '../settings/euNipCountries';
+import { MAX_NIP_COUNTRIES, normalizeNipCountries } from '../settings/nipCountries';
 
 function createOption(label: string, value: string): HTMLOptionElement {
   const option = document.createElement('option');
@@ -12,18 +12,18 @@ function createOption(label: string, value: string): HTMLOptionElement {
 }
 
 /** Renders one select per favourite country and returns a getter for the current choice. */
-export function renderEuNipCountryPicker(
+export function renderNipCountryPicker(
   container: HTMLElement,
-  selected: readonly EuNipCountry[],
+  selected: readonly NipCountry[],
   lang: Locale,
-): () => EuNipCountry[] {
+): () => NipCountry[] {
   const countries = countryOptions(lang);
 
-  const selects = Array.from({ length: MAX_EU_NIP_COUNTRIES }, (_, i) => {
+  const selects = Array.from({ length: MAX_NIP_COUNTRIES }, (_, i) => {
     const select = document.createElement('select');
-    select.setAttribute('aria-label', `${t('settingsEuNipCountries', lang)} ${i + 1}`);
+    select.setAttribute('aria-label', `${t('settingsNipCountries', lang)} ${i + 1}`);
     select.append(
-      createOption(t('settingsEuNipCountryNone', lang), ''),
+      createOption(t('settingsNipCountryNone', lang), ''),
       ...countries.map(c => createOption(`${c.flag} ${c.name} (${c.prefix})`, c.code)),
     );
     select.value = selected[i] ?? '';
@@ -41,5 +41,5 @@ export function renderEuNipCountryPicker(
   disableTaken();
   container.replaceChildren(...selects);
 
-  return () => normalizeEuNipCountries(selects.map(s => s.value).filter(isEuNipCountry));
+  return () => normalizeNipCountries(selects.map(s => s.value).filter(isNipCountry));
 }

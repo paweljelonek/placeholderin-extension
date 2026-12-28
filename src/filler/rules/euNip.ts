@@ -1,5 +1,5 @@
 import { Rule, attr } from './index';
-import { generateEuNip } from '../generators/euNip';
+import { generateNip } from '../generators/nip';
 
 /** A NIP field explicitly marked as European, e.g. nip_ue, eu-nip, "NIP europejski". */
 const EU_MARKED_NIP = /(?<![a-z])(?:nip[\s_-]*(?:ue|eu|europejski)|(?:ue|eu)[\s_-]*nip)(?![a-z])/;
@@ -16,5 +16,5 @@ export const euNip: Rule = {
   type: 'euNip',
   icon: '🇪🇺',
   test: f => isEuMarkedNip(f) || VAT_NUMBER.test(attr(f)),
-  generate: (_locale, euNipCountry) => generateEuNip(euNipCountry),
+  generate: (_locale, nipCountry) => generateNip(nipCountry),
 };

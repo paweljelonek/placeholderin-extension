@@ -1,5 +1,5 @@
 import { Settings } from '../settings';
-import { primaryEuNipCountry } from '../settings/euNipCountries';
+import { primaryNipCountry } from '../settings/nipCountries';
 import { rules } from './rules';
 
 const SKIP = new Set(['hidden', 'submit', 'button', 'reset', 'checkbox', 'radio', 'file', 'image', 'range', 'color']);
@@ -11,7 +11,7 @@ export function fillAll(settings: Settings, only?: string[]): void {
     ? rules.filter(r => only.includes(r.type))
     : rules;
 
-  const euNipCountry = primaryEuNipCountry(settings.euNipCountries);
+  const nipCountry = primaryNipCountry(settings.nipCountries);
 
   fields.forEach(field => {
     if (SKIP.has(field.type)) return;
@@ -20,7 +20,7 @@ export function fillAll(settings: Settings, only?: string[]): void {
     const rule = activeRules.find(r => r.test(field));
     if (!rule) return;
 
-    field.value = rule.generate(settings.locale, euNipCountry);
+    field.value = rule.generate(settings.locale, nipCountry);
     field.dispatchEvent(new Event('input',  { bubbles: true }));
     field.dispatchEvent(new Event('change', { bubbles: true }));
   });

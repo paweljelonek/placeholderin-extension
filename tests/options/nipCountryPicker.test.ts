@@ -1,13 +1,13 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { renderEuNipCountryPicker } from '../../src/options/euNipCountryPicker';
-import { EuNipCountry } from '../../src/filler/generators/euNip';
+import { renderNipCountryPicker } from '../../src/options/nipCountryPicker';
+import { NipCountry } from '../../src/filler/generators/nip';
 
 let container: HTMLDivElement;
 
 beforeEach(() => { container = document.createElement('div'); });
 
-function render(selected: EuNipCountry[]) {
-  const getSelected = renderEuNipCountryPicker(container, selected, 'pl');
+function render(selected: NipCountry[]) {
+  const getSelected = renderNipCountryPicker(container, selected, 'pl');
   const selects = Array.from(container.querySelectorAll('select'));
   const choose = (index: number, value: string) => {
     selects[index].value = value;
@@ -18,7 +18,7 @@ function render(selected: EuNipCountry[]) {
   return { getSelected, selects, choose, isDisabled };
 }
 
-describe('renderEuNipCountryPicker()', () => {
+describe('renderNipCountryPicker()', () => {
   it('renders 3 labelled selects with the stored countries', () => {
     const { selects, getSelected } = render(['PL', 'GR']);
     expect(selects.map(s => s.value)).toEqual(['PL', 'GR', '']);

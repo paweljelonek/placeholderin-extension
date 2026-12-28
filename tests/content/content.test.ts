@@ -9,7 +9,7 @@ const settings: Settings = {
   fillOnlyEmpty: false,
   shortcut: { key: 'f', altKey: true, ctrlKey: false, shiftKey: true },
   quickFillItems: ['city', 'euNip'],
-  euNipCountries: ['PL', 'DE', 'GR'],
+  nipCountries: ['PL', 'DE', 'GR'],
 };
 let stored: Settings;
 let field: HTMLInputElement;
@@ -81,7 +81,7 @@ describe('shortcut menu', () => {
   });
 
   it('offers only the search when there are no favourites', async () => {
-    stored = { ...settings, euNipCountries: [] };
+    stored = { ...settings, nipCountries: [] };
     const root = await openMenu();
     expect(buttons(root)).toHaveLength(1);
     expect(combobox(root)).not.toBeNull();

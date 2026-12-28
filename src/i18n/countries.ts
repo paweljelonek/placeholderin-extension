@@ -1,8 +1,8 @@
-import { EuNipCountry, euNipCountries, euNipPrefix } from '../filler/generators/euNip';
+import { NipCountry, nipCountries, nipPrefix } from '../filler/generators/nip';
 import { Locale } from '../settings/types';
 
 export interface CountryOption {
-  code: EuNipCountry;
+  code: NipCountry;
   /** Prefix used in VAT numbers, e.g. EL for Greece. */
   prefix: string;
   name: string;
@@ -17,8 +17,8 @@ function flagEmoji(code: string): string {
 /** All supported countries, named and sorted in the given language. */
 export function countryOptions(lang: Locale): CountryOption[] {
   const names = new Intl.DisplayNames([lang], { type: 'region' });
-  return euNipCountries
-    .map(code => ({ code, prefix: euNipPrefix(code), name: names.of(code) ?? code, flag: flagEmoji(code) }))
+  return nipCountries
+    .map(code => ({ code, prefix: nipPrefix(code), name: names.of(code) ?? code, flag: flagEmoji(code) }))
     .sort((a, b) => a.name.localeCompare(b.name, lang));
 }
 
