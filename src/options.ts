@@ -1,4 +1,4 @@
-import { loadSettings, saveSettings, Locale, Shortcut, formatShortcut } from './settings';
+import { loadSettings, saveSettings, Locale, Shortcut, formatShortcut, shortcutKey } from './settings';
 import { rules } from './filler/rules';
 import { t, applyI18n, ruleKey } from './i18n';
 import { renderNipCountryPicker } from './options/nipCountryPicker';
@@ -40,7 +40,7 @@ document.addEventListener('keydown', e => {
 
   e.preventDefault();
   currentShortcut = {
-    key: e.key.toLowerCase(),
+    key: shortcutKey(e),
     altKey: e.altKey,
     ctrlKey: e.ctrlKey,
     shiftKey: e.shiftKey,
