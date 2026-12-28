@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  NipCountry, generateNip, generatePolishNip, isNipCountry, nipCountries, nipPrefix,
+  NipCountry, generateNip, generateNipVariants, isNipCountry, nipCountries, nipPrefix,
 } from '../../../src/filler/generators/nip';
 
 // The validators check complete numbers instead of recomputing the check digit, so they
@@ -171,13 +171,31 @@ describe.each(nipCountries)('generateNip(%s)', country => {
   });
 });
 
-describe('generatePolishNip()', () => {
-  it('generates 10 digits with a correct checksum, without a prefix or a leading zero', () => {
-    for (let i = 0; i < 2000; i++) {
-      const nip = generatePolishNip();
-      expect(nip).toMatch(/^[1-9]\d{9}$/);
-      expect(isValid('PL', `PL${nip}`)).toBe(true);
+describe.each(nipCountries.filter(c => c !== 'CH'))('generateNipVariants(%s)', country => {
+  it('returns the same valid number with and without the country code', () => {
+    for (let i = 0; i < 200; i++) {
+      const { prefixed, bare } = generateNipVariants(country);
+      expect(isValid(country, prefixed)).toBe(true);
+      expect(`${nipPrefix(country)}${bare}`).toBe(prefixed);
     }
+  });
+});
+
+describe('generateNipVariants()', () => {
+  it('gives 10 digits without a leading zero for Poland', () => {
+    for (let i = 0; i < 2000; i++) expect(generateNipVariants('PL').bare).toMatch(/^[1-9]\d{9}$/);
+  });
+
+  it('strips only the country code, not letters that belong to the number', () => {
+    expect(generateNipVariants('AT').bare).toMatch(/^U\d{8}$/);
+    expect(generateNipVariants('GR').bare).toMatch(/^\d{9}$/);
+    expect(generateNipVariants('ES').bare).toMatch(/^[AB]\d{8}$/);
+  });
+
+  it('has no variant without CHE for Switzerland', () => {
+    const { prefixed, bare } = generateNipVariants('CH');
+    expect(isValid('CH', prefixed)).toBe(true);
+    expect(bare).toBeNull();
   });
 });
 

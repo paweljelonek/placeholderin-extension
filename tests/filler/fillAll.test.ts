@@ -43,6 +43,14 @@ describe('fillAll() with NIP fields', () => {
     expect(value('nip')).toMatch(DOMESTIC);
   });
 
+  it('adapts the format to the limits of each field', () => {
+    document.querySelector<HTMLInputElement>('[name="vat_number"]')!.maxLength = 10;
+    document.querySelector<HTMLInputElement>('[name="nip"]')!.pattern = 'PL[0-9]{10}';
+    fillAll(settings);
+    expect(value('vat_number')).toMatch(/^\d{9}$/);
+    expect(value('nip')).toMatch(/^PL\d{10}$/);
+  });
+
   it('fills all NIP and VAT fields, and nothing else, when only NIP is requested', () => {
     fillAll(settings, ['nip']);
     expect(value('nip')).toMatch(DOMESTIC);

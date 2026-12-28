@@ -1,6 +1,8 @@
 interface NipCountryDefinition {
   /** Prefix used in the number when it differs from the ISO 3166-1 code. */
   prefix?: string;
+  /** Set when the prefix belongs to the number itself, so it cannot be written without it. */
+  prefixRequired?: boolean;
   /** Returns a complete number, prefix included. */
   generate: () => string;
 }
@@ -71,11 +73,6 @@ function withCheckDigit(createBody: () => string, calculate: (body: string) => n
   } while (checkDigit > 9);
 
   return `${body}${checkDigit}`;
-}
-
-/** Polish NIP in its domestic form: 10 digits without the country prefix. */
-export function generatePolishNip(): string {
-  return withCheckDigit(() => leadingNonZero(9), body => weightedSum(body, [6, 5, 7, 2, 3, 4, 5, 6, 7]) % 11);
 }
 
 /**
@@ -207,7 +204,7 @@ const definitions = {
   },
   // https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/pl/nip.py
   PL: {
-    generate: () => `PL${generatePolishNip()}`,
+    generate: () => `PL${withCheckDigit(() => leadingNonZero(9), body => weightedSum(body, [6, 5, 7, 2, 3, 4, 5, 6, 7]) % 11)}`,
   },
   // https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/pt/nif.py
   PT: {
@@ -250,6 +247,7 @@ const definitions = {
   // https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/ch/vat.py
   CH: {
     prefix: 'CHE',
+    prefixRequired: true,
     generate: () => {
       const uid = withCheckDigit(() => leadingNonZero(8), body => mod(-weightedSum(body, [5, 4, 3, 2, 7, 6, 5, 4]), 11));
       return `CHE-${uid.slice(0, 3)}.${uid.slice(3, 6)}.${uid.slice(6)} MWST`;
@@ -277,4 +275,19 @@ export function nipPrefix(country: NipCountry): string {
 /** Complete number of the given country, prefix included. */
 export function generateNip(country: NipCountry): string {
   return definitions[country].generate();
+}
+
+/** The same number written with and without the country prefix. */
+export interface NipVariants {
+  country: NipCountry;
+  prefixed: string;
+  /** Null when the number has no form without the prefix. */
+  bare: string | null;
+}
+
+export function generateNipVariants(country: NipCountry): NipVariants {
+  const definition: NipCountryDefinition = definitions[country];
+  const prefixed = definition.generate();
+  const bare = definition.prefixRequired ? null : prefixed.slice(nipPrefix(country).length);
+  return { country, prefixed, bare };
 }

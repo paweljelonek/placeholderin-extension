@@ -1,5 +1,6 @@
 import { Rule, attr } from './index';
-import { generateNip, generatePolishNip } from '../generators/nip';
+import { generateNipVariants } from '../generators/nip';
+import { chooseNipVariant } from '../nipFormat';
 import { primaryNipCountry } from '../../settings/nipCountries';
 
 const NIP = /(?<![a-z])nip(?![a-z])|tax[_-]?id/;
@@ -11,7 +12,7 @@ const EU_MARKED_NIP = /(?<![a-z])(?:nip[\s_-]*(?:ue|eu|europejski)|(?:ue|eu)[\s_
 const VAT_NUMBER =
   /(?<![a-z])(?<!(?:stawka|kwota)[\s_-]*)(?:eu)?vat(?:in|id|no|nr|num|number)?(?![a-z])(?![\s_-]*(?:rate|amount|percent|value|total))/;
 
-/** A field that expects the domestic Polish format, without the country prefix. */
+/** A field that, judging by its name, expects a Polish number without the country prefix. */
 function isDomesticNip(field: HTMLInputElement): boolean {
   const text = attr(field);
   return NIP.test(text) && !EU_MARKED_NIP.test(text);
@@ -24,6 +25,6 @@ export const nip: Rule = {
   generate: (_locale, { field, favouriteNipCountries, nipCountry }) => {
     const domestic = isDomesticNip(field);
     const country = nipCountry ?? (domestic ? 'PL' : primaryNipCountry(favouriteNipCountries));
-    return domestic && country === 'PL' ? generatePolishNip() : generateNip(country);
+    return chooseNipVariant(field, generateNipVariants(country), domestic && country === 'PL' ? 'bare' : 'prefixed');
   },
 };

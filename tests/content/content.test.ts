@@ -129,6 +129,16 @@ describe('shortcut menu', () => {
     expect(field.value).toMatch(format);
   });
 
+  it.each([
+    [1, /^\d{10}$/],
+    [2, /^\d{9}$/],
+  ])('drops the prefix of favourite no. %i when only 10 characters fit', async (index, format) => {
+    field.name = 'vat_number';
+    field.maxLength = 10;
+    buttons(await openMenu())[index].click();
+    expect(field.value).toMatch(format);
+  });
+
   it('applies the domestic format to Poland picked from the search too', async () => {
     field.name = 'nip';
     const root = await openMenu();
