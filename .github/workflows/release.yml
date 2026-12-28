@@ -1,0 +1,101 @@
+name: Release
+
+# Pushing a v* tag publishes a GitHub release with both packages.
+# A manual run only builds the packages and stores them as workflow artifacts.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Resolve and verify version
+        run: |
+          version=$(jq -r .version package.json)
+          for manifest in manifest.json manifest.firefox.json; do
+            if [ "$(jq -r .version "$manifest")" != "$version" ]; then
+              echo "::error::Version in $manifest differs from package.json ($version)"
+              exit 1
+            fi
+          done
+
+          label="v$version-manual"
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            label="$GITHUB_REF_NAME"
+            tag_version="${label#v}"
+            if [ "${tag_version%%-*}" != "$version" ]; then
+              echo "::error::Tag $label does not match version $version"
+              exit 1
+            fi
+            if [ ! -f ".github/release-notes/$label.md" ]; then
+              echo "::error::Missing .github/release-notes/$label.md"
+              exit 1
+            fi
+          fi
+          echo "LABEL=$label" >> "$GITHUB_ENV"
+
+      - run: npm ci
+
+      - run: npm test
+
+      - run: npm run package:chrome
+
+      - run: npm run package:firefox
+
+      - name: Zip packages
+        run: |
+          mkdir release
+          for browser in chrome firefox; do
+            (cd "dist/$browser" && zip -rqX "$GITHUB_WORKSPACE/release/placeholderin-$browser-$LABEL.zip" .)
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: release/*.zip
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: release
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=()
+          case "$GITHUB_REF_NAME" in
+            *-*) flags+=(--prerelease) ;;
+          esac
+          gh release create "$GITHUB_REF_NAME" release/*.zip \
+            --verify-tag \
+            --title "Placeholderin $GITHUB_REF_NAME" \
+            --notes-file ".github/release-notes/$GITHUB_REF_NAME.md" \
+            "${flags[@]}"
