@@ -42,8 +42,17 @@ Hover over any input and press the configured shortcut (default **Alt+Shift+F**)
 | 📞 Phone | `autocomplete="tel"`, name/id/placeholder containing `phone`, `mobile`, `gsm`, `tel` |
 | 🆔 PESEL | `pesel` anywhere in name/id/placeholder |
 | 🏢 NIP | `nip` (word boundary), `tax_id` |
+| 🇪🇺 European VAT number | `vat`, `vat_number`, `vat_id`, `vatin`, `nip_ue`, `eu_nip`, … (but not e.g. `vat_rate`) |
 
 Fields are auto-detected by matching `autocomplete` attributes, `name`, `id`, and `placeholder` against known patterns - no manual configuration needed.
+
+### European VAT numbers
+
+Generates business VAT numbers with a valid format and checksum for all EU-27 countries, the United Kingdom, Switzerland and Norway, including the country prefix (e.g. `PL1234567890`). The numbers are random - they are not checked against any registry, so one may happen to belong to a real company.
+
+The shortcut overlay shows up to 3 favourite countries and a search box for all the others. Search by country name (in the interface language, diacritics optional) or code, and pick with the mouse or with the arrow keys and Enter. **Fill form** and the popup button use the first favourite, or Poland when none is set.
+
+To add a country, add one entry to `src/filler/generators/euNip.ts` and its validator to `tests/filler/providers/euNip.test.ts`.
 
 ## Settings
 
@@ -55,6 +64,7 @@ Open the settings page from the extension popup (⚙ Settings).
 | **Data language** | Language of generated data - affects names, cities, streets, phone numbers, and other locale-specific values. |
 | **Only empty fields** | When enabled, already-filled fields are not overwritten. |
 | **Keyboard shortcut** | Shortcut that opens the quick-fill overlay; click *Change* and press any key combination to record a new one. |
+| **Favourite VAT number countries** | Up to 3 countries shown directly in the overlay (default: Poland, Germany, France). The first one is used by *Fill form*. |
 | **Visible options in menu** | Toggle which field types appear in the shortcut overlay. |
 
 ### Interface language vs. data language
@@ -73,7 +83,7 @@ These are two independent settings:
 | 🇫🇷 Français | French | French cities | French (`5 rue de la Paix`) | `06 xx xx xx xx` | 5 digits |
 | 🇪🇸 Español | Spanish | Spanish cities | Spanish (`Calle Mayor 1`) | `+34 6xx xxx xxx` | 5 digits |
 
-PESEL and NIP are Polish-specific identifiers and always generate Polish values regardless of the data language setting.
+PESEL and NIP are Polish-specific identifiers and always generate Polish values regardless of the data language setting. European VAT numbers depend on the chosen country, not on the data language.
 
 ## Internationalisation
 
