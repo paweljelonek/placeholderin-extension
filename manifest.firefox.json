@@ -29,7 +29,9 @@
     }
   },
   "background": {
-    "service_worker": "dist/background.js"
+    "scripts": [
+      "dist/background.js"
+    ]
   },
   "options_ui": {
     "page": "options.html",
