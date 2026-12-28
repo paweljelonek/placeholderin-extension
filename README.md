@@ -56,6 +56,14 @@ The format depends on the field:
 - A plain Polish NIP field (`nip`, `tax_id`) gets 10 digits without a prefix. **Fill form** always uses a Polish number there.
 - A VAT field, or a NIP field marked as European (`nip_ue`), gets a number with the country prefix.
 
+Hints in the field take precedence over its name, in this order:
+
+1. `maxlength`, `minlength` and `pattern` - a variant that does not fit is rejected, so `maxlength="10"` gets `1234567890`, not `PL1234567890`.
+2. An example number in the placeholder, e.g. `PL1234567890`.
+3. A `maxlength` equal to the length of one of the variants, e.g. 12 for a Polish number with the prefix.
+
+Numbers are never truncated. Formats with dashes and checks done only in the page's own scripts are not recognised.
+
 To add a country, add one entry to `src/filler/generators/nip.ts` and its validator to `tests/filler/providers/nip.test.ts`.
 
 ## Settings
