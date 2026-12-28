@@ -184,6 +184,16 @@
         color: #4f46e5;
       }
 
+      /* -- country picker -- */
+      .country-picker {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .country-picker select { width: 190px; text-overflow: ellipsis; }
+
       /* -- section divider -- */
       .section-divider {
         height: 1px;
@@ -324,6 +334,14 @@
             <span class="shortcut-badge" id="shortcutDisplay"></span>
             <button class="btn-record" id="shortcutRecord">Change</button>
           </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">
+            <strong data-i18n="settingsEuNipCountries">Favourite VAT number countries</strong>
+            <span data-i18n="settingsEuNipCountriesDesc">Shown first in the shortcut menu; the first one is used by Fill form</span>
+          </div>
+          <div class="country-picker" id="euNipCountries"></div>
         </div>
 
         <div class="section-divider"></div>

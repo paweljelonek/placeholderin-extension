@@ -33,6 +33,10 @@
   "settingsQuickFillItems":    { "message": "Widoczne opcje w menu" },
   "settingsQuickFillItemsDesc":{ "message": "Które kategorie danych pokazać w menu skrótu" },
 
+  "settingsEuNipCountries":   { "message": "Ulubione kraje NIP" },
+  "settingsEuNipCountriesDesc":{ "message": "Widoczne od razu w menu skrótu; pierwszy jest używany przy wypełnianiu formularza" },
+  "settingsEuNipCountryNone": { "message": "Brak" },
+
   "settingsSave":              { "message": "Zapisz" },
   "settingsSaved":             { "message": "✓ Zapisano" },
 

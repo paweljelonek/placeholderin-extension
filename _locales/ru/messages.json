@@ -33,6 +33,10 @@
   "settingsQuickFillItems":    { "message": "Видимые опции в меню" },
   "settingsQuickFillItemsDesc":{ "message": "Какие категории данных показывать в меню быстрого заполнения" },
 
+  "settingsEuNipCountries":   { "message": "Избранные страны для номера НДС" },
+  "settingsEuNipCountriesDesc":{ "message": "Показываются первыми в меню; первая используется при заполнении формы" },
+  "settingsEuNipCountryNone": { "message": "Нет" },
+
   "settingsSave":              { "message": "Сохранить" },
   "settingsSaved":             { "message": "✓ Сохранено" },
 

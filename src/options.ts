@@ -1,6 +1,7 @@
 import { loadSettings, saveSettings, Locale, Shortcut, formatShortcut } from './settings';
 import { rules } from './filler/rules';
 import { t, applyI18n, ruleKey } from './i18n';
+import { renderEuNipCountryPicker } from './options/euNipCountryPicker';
 
 const localeEl          = document.getElementById('locale')          as HTMLSelectElement;
 const uiLanguageEl      = document.getElementById('uiLanguage')      as HTMLSelectElement;
@@ -8,6 +9,7 @@ const fillOnlyEmptyEl   = document.getElementById('fillOnlyEmpty')   as HTMLInpu
 const shortcutDisplayEl = document.getElementById('shortcutDisplay') as HTMLElement;
 const shortcutRecordBtn = document.getElementById('shortcutRecord')  as HTMLButtonElement;
 const quickFillListEl   = document.getElementById('quickFillList')   as HTMLDivElement;
+const euNipCountriesEl  = document.getElementById('euNipCountries')  as HTMLDivElement;
 const saveBtn           = document.getElementById('saveBtn')          as HTMLButtonElement;
 const statusEl          = document.getElementById('status')           as HTMLDivElement;
 
@@ -63,6 +65,8 @@ loadSettings().then(s => {
   updateShortcutDisplay();
   shortcutRecordBtn.textContent = t('settingsShortcutRecord', currentLang);
 
+  const selectedEuNipCountries = renderEuNipCountryPicker(euNipCountriesEl, s.euNipCountries, currentLang);
+
   rules.forEach(rule => {
     const row = document.createElement('div');
     row.className = 'setting-row';
@@ -108,6 +112,7 @@ loadSettings().then(s => {
       fillOnlyEmpty: fillOnlyEmptyEl.checked,
       shortcut:      currentShortcut,
       quickFillItems,
+      euNipCountries: selectedEuNipCountries(),
     });
 
     if (langChanged) {

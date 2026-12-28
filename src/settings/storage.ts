@@ -1,4 +1,5 @@
 import { Locale, Settings } from './types';
+import { DEFAULT_EU_NIP_COUNTRIES, normalizeEuNipCountries } from './euNipCountries';
 
 function detectDataLocale(): Locale {
   const lang = chrome.i18n.getUILanguage().split('-')[0].toLowerCase();
@@ -14,9 +15,13 @@ export function loadSettings(): Promise<Settings> {
     fillOnlyEmpty: true,
     shortcut:      { key: 'f', altKey: true, ctrlKey: false, shiftKey: true },
     quickFillItems: ['firstName', 'lastName', 'city', 'street', 'postalCode', 'pesel'],
+    euNipCountries: [...DEFAULT_EU_NIP_COUNTRIES],
   };
   return new Promise(resolve =>
-    chrome.storage.sync.get(defaults, r => resolve(r as Settings))
+    chrome.storage.sync.get(defaults, r => {
+      const settings = r as Settings;
+      resolve({ ...settings, euNipCountries: normalizeEuNipCountries(settings.euNipCountries) });
+    })
   );
 }
 

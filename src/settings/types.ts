@@ -1,3 +1,5 @@
+import type { EuNipCountry } from '../filler/generators/euNip';
+
 export const Locale = {
   EN: 'en',
   PL: 'pl',
@@ -22,4 +24,6 @@ export interface Settings {
   fillOnlyEmpty: boolean;
   shortcut: Shortcut;
   quickFillItems: string[];
+  /** Favourite countries for European VAT numbers; the first one is the default. */
+  euNipCountries: EuNipCountry[];
 }

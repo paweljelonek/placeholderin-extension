@@ -33,6 +33,10 @@
   "settingsQuickFillItems":    { "message": "Opciones visibles en el menú" },
   "settingsQuickFillItemsDesc":{ "message": "Qué categorías de datos mostrar en el menú rápido" },
 
+  "settingsEuNipCountries":   { "message": "Países favoritos para el NIF-IVA" },
+  "settingsEuNipCountriesDesc":{ "message": "Aparecen primero en el menú rápido; el primero se usa al rellenar el formulario" },
+  "settingsEuNipCountryNone": { "message": "Ninguno" },
+
   "settingsSave":              { "message": "Guardar" },
   "settingsSaved":             { "message": "✓ Guardado" },
 

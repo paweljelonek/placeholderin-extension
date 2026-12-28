@@ -33,6 +33,10 @@
   "settingsQuickFillItems":    { "message": "Options visibles dans le menu" },
   "settingsQuickFillItemsDesc":{ "message": "Quelles catégories de données afficher dans le menu rapide" },
 
+  "settingsEuNipCountries":   { "message": "Pays favoris pour le numéro de TVA" },
+  "settingsEuNipCountriesDesc":{ "message": "Affichés en premier dans le menu rapide ; le premier sert à remplir le formulaire" },
+  "settingsEuNipCountryNone": { "message": "Aucun" },
+
   "settingsSave":              { "message": "Enregistrer" },
   "settingsSaved":             { "message": "✓ Enregistré" },
 

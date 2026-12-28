@@ -33,6 +33,10 @@
   "settingsQuickFillItems":    { "message": "Sichtbare Optionen im Menü" },
   "settingsQuickFillItemsDesc":{ "message": "Welche Datenkategorien im Schnellmenü angezeigt werden" },
 
+  "settingsEuNipCountries":   { "message": "Bevorzugte Länder für USt-IdNr." },
+  "settingsEuNipCountriesDesc":{ "message": "Stehen im Schnellmenü oben; das erste wird beim Ausfüllen des Formulars verwendet" },
+  "settingsEuNipCountryNone": { "message": "Keines" },
+
   "settingsSave":              { "message": "Speichern" },
   "settingsSaved":             { "message": "✓ Gespeichert" },
 

@@ -33,6 +33,10 @@
   "settingsQuickFillItems":    { "message": "Visible options in menu" },
   "settingsQuickFillItemsDesc":{ "message": "Which data categories to show in the shortcut menu" },
 
+  "settingsEuNipCountries":   { "message": "Favourite VAT number countries" },
+  "settingsEuNipCountriesDesc":{ "message": "Shown first in the shortcut menu; the first one is used by Fill form" },
+  "settingsEuNipCountryNone": { "message": "None" },
+
   "settingsSave":              { "message": "Save" },
   "settingsSaved":             { "message": "✓ Saved" },
 
