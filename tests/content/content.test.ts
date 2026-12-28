@@ -8,7 +8,7 @@ const settings: Settings = {
   uiLanguage: 'pl',
   fillOnlyEmpty: false,
   shortcut: { key: 'f', altKey: true, ctrlKey: false, shiftKey: true },
-  quickFillItems: ['city', 'euNip'],
+  quickFillItems: ['city', 'nip'],
   nipCountries: ['PL', 'DE', 'GR'],
 };
 let stored: Settings;
@@ -72,6 +72,32 @@ describe('shortcut menu', () => {
     expect(field.value).toMatch(/^DE\d{9}$/);
     expect(onInput).toHaveBeenCalledOnce();
     expect(getOpenOverlay()).toBeNull();
+  });
+
+  it('has a single NIP section', async () => {
+    const root = await openMenu();
+    const groups = Array.from(root.querySelectorAll('[role="group"]')).map(g => g.getAttribute('aria-label'));
+    expect(groups).toEqual(['NIP']);
+    expect(buttons(root).filter(b => b.lastElementChild!.textContent === 'NIP')).toEqual([]);
+  });
+
+  it.each([
+    ['nip',        1, /^\d{10}$/],
+    ['vat_number', 1, /^PL\d{10}$/],
+    ['nip_ue',     1, /^PL\d{10}$/],
+    ['nip',        2, /^DE\d{9}$/],
+  ])('in field %s, favourite no. %i gives %s', async (name, index, format) => {
+    field.name = name;
+    buttons(await openMenu())[index].click();
+    expect(field.value).toMatch(format);
+  });
+
+  it('applies the domestic format to Poland picked from the search too', async () => {
+    field.name = 'nip';
+    const root = await openMenu();
+    type(root, 'polska');
+    press(root, 'Enter');
+    expect(field.value).toMatch(/^\d{10}$/);
   });
 
   it('still fills other data types', async () => {

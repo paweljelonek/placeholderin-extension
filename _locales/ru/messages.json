@@ -12,8 +12,7 @@
   "ruleStreet":                { "message": "Улица" },
   "rulePostalCode":            { "message": "Почтовый индекс" },
   "rulePesel":                 { "message": "PESEL" },
-  "ruleNip":                   { "message": "NIP" },
-  "ruleEuNip":                { "message": "Европейский номер НДС" },
+  "ruleNip":                   { "message": "Номер НДС" },
   "rulePhone":                 { "message": "Телефон" },
 
   "nipSearch":                { "message": "Поиск страны…" },
@@ -38,7 +37,7 @@
   "settingsQuickFillItemsDesc":{ "message": "Какие категории данных показывать в меню быстрого заполнения" },
 
   "settingsNipCountries":     { "message": "Избранные страны для номера НДС" },
-  "settingsNipCountriesDesc": { "message": "Показываются первыми в меню; первая используется при заполнении формы" },
+  "settingsNipCountriesDesc": { "message": "Показываются первыми в меню; первая используется для полей НДС при заполнении формы" },
   "settingsNipCountryNone":   { "message": "Нет" },
 
   "settingsSave":              { "message": "Сохранить" },

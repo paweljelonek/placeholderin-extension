@@ -7,17 +7,23 @@ import { street } from './street';
 import { postalCode } from './postalCode';
 import { pesel } from './pesel';
 import { nip } from './nip';
-import { euNip } from './euNip';
 import { phone } from './phone';
 
 export const attr = (f: HTMLInputElement) =>
   `${f.getAttribute('autocomplete') ?? ''} ${f.name} ${f.id} ${f.placeholder}`.toLowerCase();
 
+export interface FillContext {
+  field: HTMLInputElement;
+  favouriteNipCountries: readonly NipCountry[];
+  /** Country picked by the user, takes precedence over the favourites. */
+  nipCountry?: NipCountry;
+}
+
 export interface Rule {
   type: string;
   icon: string;
   test: (field: HTMLInputElement) => boolean;
-  generate: (locale: Locale, nipCountry: NipCountry) => string;
+  generate: (locale: Locale, context: FillContext) => string;
 }
 
 export const rules: Rule[] = [
@@ -28,6 +34,5 @@ export const rules: Rule[] = [
   postalCode,
   pesel,
   nip,
-  euNip,
   phone,
 ];

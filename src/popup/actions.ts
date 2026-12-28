@@ -9,7 +9,6 @@ import { fillStreet }     from './handlers/fillStreet';
 import { fillPostalCode } from './handlers/fillPostalCode';
 import { fillPesel }      from './handlers/fillPesel';
 import { fillNip }        from './handlers/fillNip';
-import { fillEuNip }      from './handlers/fillEuNip';
 import { fillPhone }      from './handlers/fillPhone';
 import { openSettings }   from './handlers/openSettings';
 
@@ -24,7 +23,6 @@ export function createActions(lang: Locale): Action[] {
     { label: t('rulePhone',      lang), icon: '📞', handler: fillPhone },
     { label: t('rulePesel',      lang), icon: '🆔', handler: fillPesel },
     { label: t('ruleNip',        lang), icon: '🏢', handler: fillNip },
-    { label: t('ruleEuNip',      lang), icon: '🇪🇺', handler: fillEuNip },
     { label: t('openSettings',   lang), icon: '⚙',  handler: openSettings,  settings: true },
   ];
 }

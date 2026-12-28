@@ -17,7 +17,7 @@ describe('t()', () => {
     expect(t('ruleStreet',     'en')).toBe('Street');
     expect(t('rulePostalCode', 'en')).toBe('Postal code');
     expect(t('rulePesel',      'en')).toBe('PESEL');
-    expect(t('ruleNip',        'en')).toBe('NIP');
+    expect(t('ruleNip',        'en')).toBe('VAT number');
     expect(t('rulePhone',      'en')).toBe('Phone');
   });
 
@@ -46,6 +46,7 @@ describe('t()', () => {
     expect(t('ruleCity',       'fr')).toBe('Ville');
     expect(t('ruleStreet',     'fr')).toBe('Rue');
     expect(t('rulePostalCode', 'fr')).toBe('Code postal');
+    expect(t('ruleNip',        'fr')).toBe('Numéro de TVA');
     expect(t('rulePhone',      'fr')).toBe('Téléphone');
   });
 
@@ -59,7 +60,15 @@ describe('t()', () => {
     expect(t('ruleCity',       'es')).toBe('Ciudad');
     expect(t('ruleStreet',     'es')).toBe('Calle');
     expect(t('rulePostalCode', 'es')).toBe('Código postal');
+    expect(t('ruleNip',        'es')).toBe('NIF-IVA');
     expect(t('rulePhone',      'es')).toBe('Teléfono');
+  });
+});
+
+describe('NIP label', () => {
+  it('is translated to German and Russian', () => {
+    expect(t('ruleNip', 'de')).toBe('USt-IdNr.');
+    expect(t('ruleNip', 'ru')).toBe('Номер НДС');
   });
 });
 

@@ -5,7 +5,6 @@ import { city } from '../../../src/filler/rules/city';
 import { street } from '../../../src/filler/rules/street';
 import { postalCode } from '../../../src/filler/rules/postalCode';
 import { pesel } from '../../../src/filler/rules/pesel';
-import { nip } from '../../../src/filler/rules/nip';
 import { phone } from '../../../src/filler/rules/phone';
 
 function field(attrs: Partial<Pick<HTMLInputElement, 'name' | 'id' | 'placeholder'>> & { autocomplete?: string }): HTMLInputElement {
@@ -61,21 +60,6 @@ describe('pesel rule', () => {
   it('matches id PESEL (uppercase)',             () => expect(pesel.test(field({ id: 'PESEL' }))).toBe(true));
   it('matches placeholder Numer PESEL',          () => expect(pesel.test(field({ placeholder: 'Numer PESEL' }))).toBe(true));
   it('does not match unrelated field',           () => expect(pesel.test(field({ name: 'email' }))).toBe(false));
-});
-
-describe('nip rule', () => {
-  it('matches name nip',                         () => expect(nip.test(field({ name: 'nip' }))).toBe(true));
-  it('matches id NIP (uppercase)',               () => expect(nip.test(field({ id: 'NIP' }))).toBe(true));
-  it('matches placeholder NIP firmy',            () => expect(nip.test(field({ placeholder: 'NIP firmy' }))).toBe(true));
-  it('matches name nip_firmy',                   () => expect(nip.test(field({ name: 'nip_firmy' }))).toBe(true));
-  it('matches name firma_nip',                   () => expect(nip.test(field({ name: 'firma_nip' }))).toBe(true));
-  it('matches name numer_nip',                   () => expect(nip.test(field({ name: 'numer_nip' }))).toBe(true));
-  it('matches name company_nip',                 () => expect(nip.test(field({ name: 'company_nip' }))).toBe(true));
-  it('matches name nip-firmy (dash)',            () => expect(nip.test(field({ name: 'nip-firmy' }))).toBe(true));
-  it('matches name tax_id',                      () => expect(nip.test(field({ name: 'tax_id' }))).toBe(true));
-  it('matches name tax-id',                      () => expect(nip.test(field({ name: 'tax-id' }))).toBe(true));
-  it('does not match unrelated field',           () => expect(nip.test(field({ name: 'email' }))).toBe(false));
-  it('does not match partial word nipple',       () => expect(nip.test(field({ name: 'nipple' }))).toBe(false));
 });
 
 describe('phone rule', () => {

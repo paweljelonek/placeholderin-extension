@@ -13,7 +13,6 @@
   "rulePostalCode":            { "message": "Kod pocztowy" },
   "rulePesel":                 { "message": "PESEL" },
   "ruleNip":                   { "message": "NIP" },
-  "ruleEuNip":                { "message": "NIP europejski" },
   "rulePhone":                 { "message": "Telefon" },
 
   "nipSearch":                { "message": "Szukaj kraju…" },
@@ -38,7 +37,7 @@
   "settingsQuickFillItemsDesc":{ "message": "Które kategorie danych pokazać w menu skrótu" },
 
   "settingsNipCountries":     { "message": "Ulubione kraje NIP" },
-  "settingsNipCountriesDesc": { "message": "Widoczne od razu w menu skrótu; pierwszy jest używany przy wypełnianiu formularza" },
+  "settingsNipCountriesDesc": { "message": "Widoczne od razu w menu skrótu; pierwszy trafia do pól VAT przy wypełnianiu formularza" },
   "settingsNipCountryNone":   { "message": "Brak" },
 
   "settingsSave":              { "message": "Zapisz" },

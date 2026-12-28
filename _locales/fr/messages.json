@@ -12,8 +12,7 @@
   "ruleStreet":                { "message": "Rue" },
   "rulePostalCode":            { "message": "Code postal" },
   "rulePesel":                 { "message": "PESEL" },
-  "ruleNip":                   { "message": "NIP" },
-  "ruleEuNip":                { "message": "Numéro de TVA européen" },
+  "ruleNip":                   { "message": "Numéro de TVA" },
   "rulePhone":                 { "message": "Téléphone" },
 
   "nipSearch":                { "message": "Rechercher un pays…" },
@@ -38,7 +37,7 @@
   "settingsQuickFillItemsDesc":{ "message": "Quelles catégories de données afficher dans le menu rapide" },
 
   "settingsNipCountries":     { "message": "Pays favoris pour le numéro de TVA" },
-  "settingsNipCountriesDesc": { "message": "Affichés en premier dans le menu rapide ; le premier sert à remplir le formulaire" },
+  "settingsNipCountriesDesc": { "message": "Affichés en premier dans le menu rapide ; le premier sert à remplir les champs TVA du formulaire" },
   "settingsNipCountryNone":   { "message": "Aucun" },
 
   "settingsSave":              { "message": "Enregistrer" },

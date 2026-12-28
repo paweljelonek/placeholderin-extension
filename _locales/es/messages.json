@@ -12,8 +12,7 @@
   "ruleStreet":                { "message": "Calle" },
   "rulePostalCode":            { "message": "Código postal" },
   "rulePesel":                 { "message": "PESEL" },
-  "ruleNip":                   { "message": "NIP" },
-  "ruleEuNip":                { "message": "NIF-IVA europeo" },
+  "ruleNip":                   { "message": "NIF-IVA" },
   "rulePhone":                 { "message": "Teléfono" },
 
   "nipSearch":                { "message": "Buscar país…" },
@@ -38,7 +37,7 @@
   "settingsQuickFillItemsDesc":{ "message": "Qué categorías de datos mostrar en el menú rápido" },
 
   "settingsNipCountries":     { "message": "Países favoritos para el NIF-IVA" },
-  "settingsNipCountriesDesc": { "message": "Aparecen primero en el menú rápido; el primero se usa al rellenar el formulario" },
+  "settingsNipCountriesDesc": { "message": "Aparecen primero en el menú rápido; el primero se usa en los campos de IVA al rellenar el formulario" },
   "settingsNipCountryNone":   { "message": "Ninguno" },
 
   "settingsSave":              { "message": "Guardar" },

@@ -12,8 +12,7 @@
   "ruleStreet":                { "message": "Straße" },
   "rulePostalCode":            { "message": "Postleitzahl" },
   "rulePesel":                 { "message": "PESEL" },
-  "ruleNip":                   { "message": "NIP" },
-  "ruleEuNip":                { "message": "Europäische USt-IdNr." },
+  "ruleNip":                   { "message": "USt-IdNr." },
   "rulePhone":                 { "message": "Telefon" },
 
   "nipSearch":                { "message": "Land suchen…" },
@@ -38,7 +37,7 @@
   "settingsQuickFillItemsDesc":{ "message": "Welche Datenkategorien im Schnellmenü angezeigt werden" },
 
   "settingsNipCountries":     { "message": "Bevorzugte Länder für USt-IdNr." },
-  "settingsNipCountriesDesc": { "message": "Stehen im Schnellmenü oben; das erste wird beim Ausfüllen des Formulars verwendet" },
+  "settingsNipCountriesDesc": { "message": "Stehen im Schnellmenü oben; das erste wird beim Ausfüllen des Formulars für USt-Felder verwendet" },
   "settingsNipCountryNone":   { "message": "Keines" },
 
   "settingsSave":              { "message": "Speichern" },

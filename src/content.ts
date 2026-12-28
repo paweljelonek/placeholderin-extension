@@ -1,10 +1,9 @@
 import { fillAll } from './filler';
 import { rules, Rule } from './filler/rules';
-import { euNip } from './filler/rules/euNip';
+import { nip } from './filler/rules/nip';
 import { NipCountry } from './filler/generators/nip';
 import { loadSettings, Settings, matchesShortcut } from './settings';
 import { showOverlay, getOpenOverlay } from './content/overlay';
-import { primaryNipCountry } from './settings/nipCountries';
 import { t, ruleKey } from './i18n';
 import { countryOptions } from './i18n/countries';
 
@@ -45,23 +44,27 @@ document.addEventListener('keydown', async e => {
   const lang  = settings.uiLanguage;
   const visible = new Set(settings.quickFillItems);
   const items = rules
-    .filter(r => visible.has(r.type) && r.type !== euNip.type)
+    .filter(r => visible.has(r.type) && r.type !== nip.type)
     .map(r => ({ type: r.type, label: t(ruleKey(r.type), lang), icon: r.icon }));
 
-  const fill = (rule: Rule, country = primaryNipCountry(settings.nipCountries)): void => {
-    input.value = rule.generate(settings.locale, country);
+  const fill = (rule: Rule, nipCountry?: NipCountry): void => {
+    input.value = rule.generate(settings.locale, {
+      field: input,
+      favouriteNipCountries: settings.nipCountries,
+      nipCountry,
+    });
     input.dispatchEvent(new Event('input',  { bubbles: true }));
     input.dispatchEvent(new Event('change', { bubbles: true }));
     dismissOverlay();
   };
 
-  const countryPicker = visible.has(euNip.type)
+  const countryPicker = visible.has(nip.type)
     ? {
-        title: t(ruleKey(euNip.type), lang),
+        title: t(ruleKey(nip.type), lang),
         favourites: settings.nipCountries,
         countries: countryOptions(lang),
         texts: { search: t('nipSearch', lang), noResults: t('nipNoResults', lang) },
-        onSelect: (country: NipCountry) => fill(euNip, country),
+        onSelect: (country: NipCountry) => fill(nip, country),
       }
     : undefined;
 

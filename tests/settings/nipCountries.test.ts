@@ -42,6 +42,16 @@ describe('loadSettings()', () => {
     expect((await loadSettings()).nipCountries).toEqual(['PL', 'DE', 'FR']);
   });
 
+  it('shows NIP in the shortcut menu by default', async () => {
+    stubStorage({});
+    expect((await loadSettings()).quickFillItems).toContain('nip');
+  });
+
+  it('does not override stored menu items', async () => {
+    stubStorage({ quickFillItems: ['city'] });
+    expect((await loadSettings()).quickFillItems).toEqual(['city']);
+  });
+
   it('respects a stored empty list', async () => {
     stubStorage({ nipCountries: [] });
     expect((await loadSettings()).nipCountries).toEqual([]);
