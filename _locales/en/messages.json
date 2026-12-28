@@ -13,6 +13,7 @@
   "rulePostalCode":            { "message": "Postal code" },
   "rulePesel":                 { "message": "PESEL" },
   "ruleNip":                   { "message": "NIP" },
+  "ruleEuNip":                { "message": "European VAT number" },
   "rulePhone":                 { "message": "Phone" },
 
   "settingsTitle":             { "message": "Settings" },

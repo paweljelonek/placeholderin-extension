@@ -2,6 +2,7 @@ import { fillAll } from './filler';
 import { rules } from './filler/rules';
 import { loadSettings, Settings, matchesShortcut } from './settings';
 import { showOverlay, getOpenOverlay } from './content/overlay';
+import { primaryEuNipCountry } from './settings/euNipCountries';
 import { t, ruleKey } from './i18n';
 
 let hoveredInput: HTMLInputElement | null = null;
@@ -46,7 +47,7 @@ document.addEventListener('keydown', async e => {
   closeOverlay = showOverlay(input, items, type => {
     const rule = rules.find(r => r.type === type);
     if (rule) {
-      input.value = rule.generate(settings.locale);
+      input.value = rule.generate(settings.locale, primaryEuNipCountry(settings.euNipCountries));
       input.dispatchEvent(new Event('input',  { bubbles: true }));
       input.dispatchEvent(new Event('change', { bubbles: true }));
     }

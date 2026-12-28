@@ -13,6 +13,7 @@
   "rulePostalCode":            { "message": "Почтовый индекс" },
   "rulePesel":                 { "message": "PESEL" },
   "ruleNip":                   { "message": "NIP" },
+  "ruleEuNip":                { "message": "Европейский номер НДС" },
   "rulePhone":                 { "message": "Телефон" },
 
   "settingsTitle":             { "message": "Настройки" },
